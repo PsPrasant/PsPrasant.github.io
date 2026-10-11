@@ -33,124 +33,59 @@
       line-height: 1.5;
     }
 
-    .button {
+    .play-store-link {
       display: inline-block;
       margin-top: 20px;
-      padding: 16px 24px;
-      background: white;
-      color: black;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 10px;
+      line-height: 0;
+    }
+
+    .play-store-badge {
+      display: block;
+      height: auto;
+      max-width: 240px;
+      width: 100%;
     }
   </style>
 </head>
 
 <body>
-
   <div class="container">
     <h1>Traffic Driving Simulator</h1>
 
     <p>
-      Opening Google Play...
+      Enjoy the frustration of getting stuck in traffic from the comfort of your home.
     </p>
 
     <a
-      class="button"
-      id="playStoreButton"
-      href="https://play.google.com/store/apps/details?id=com.ps.traffic_driving_simulator">
-      Open in Google Play
+      class="play-store-link"
+      id="playStoreLink"
+      href="https://play.google.com/store/apps/details?id=com.ps.traffic_driving_simulator"
+      aria-label="Get Traffic Driving Simulator on Google Play">
+      <img
+        class="play-store-badge"
+        src="google-play-badge.png"
+        alt="Get it on Google Play" />
     </a>
   </div>
 
-
   <script>
     const packageName = "com.ps.traffic_driving_simulator";
-
     const playStoreWeb =
       "https://play.google.com/store/apps/details?id=" + packageName;
-
-    const playStoreDeepLink =
-      "market://details?id=" + packageName;
-
     const playStoreIntent =
       "intent://details?id=" + packageName +
-      "#Intent;" +
-      "scheme=market;" +
-      "package=com.android.vending;" +
-      "S.browser_fallback_url=" +
-      encodeURIComponent(playStoreWeb) +
-      ";" +
-      "end";
+      "#Intent;scheme=market;package=com.android.vending;" +
+      "S.browser_fallback_url=" + encodeURIComponent(playStoreWeb) +
+      ";end";
 
-
-    function openPlayStore() {
-
-      const userAgent = navigator.userAgent || "";
-      const isAndroid = /Android/i.test(userAgent);
-
-      if (isAndroid) {
-
-        /*
-          Intent URL explicitly asks Android
-          to open the Google Play Store app.
-        */
-        window.location.href = playStoreIntent;
-
-
-        /*
-          If Instagram/browser blocks the intent,
-          fall back after ~1.5 seconds.
-        */
-        setTimeout(() => {
-
-          if (!document.hidden) {
-            window.location.href = playStoreWeb;
-          }
-
-        }, 1500);
-
-      } else {
-
-        /*
-          Non-Android users just see
-          the normal Play Store website.
-        */
-        window.location.href = playStoreWeb;
-      }
-    }
-
-
-    /*
-      Try automatically when page loads.
-    */
-    window.addEventListener("load", () => {
-
-      setTimeout(openPlayStore, 300);
-
-    });
-
-
-    /*
-      Manual button fallback.
-    */
     document
-      .getElementById("playStoreButton")
+      .getElementById("playStoreLink")
       .addEventListener("click", function(event) {
-
-        const isAndroid =
-          /Android/i.test(navigator.userAgent);
-
-        if (isAndroid) {
-
+        if (/Android/i.test(navigator.userAgent || "")) {
           event.preventDefault();
-
           window.location.href = playStoreIntent;
         }
-
       });
-
   </script>
-
 </body>
 </html>
